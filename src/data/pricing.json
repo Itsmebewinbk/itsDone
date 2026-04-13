@@ -1,0 +1,28 @@
+{
+  "headline": "Simple, Transparent Pricing",
+  "subheadline": "Launch your professional website with everything included. No hidden fees.",
+  "featured": {
+    "title": "Static Website Package",
+    "price": 7890,
+    "currency": "₹",
+    "period": "one-time",
+    "description": "Everything you need to establish a professional online presence.",
+    "features": [
+      { "text": "Domain Registration (1 Year)", "included": true },
+      { "text": "Professional SEO Setup", "included": true },
+      { "text": "Google Analytics Integration", "included": true },
+      { "text": "Vercel Cloud Hosting", "included": true },
+      { "text": "GitHub Deployment Pipeline", "included": true },
+      { "text": "Logo-Based Custom Theme", "included": true },
+      { "text": "Mobile Responsive Design", "included": true },
+      { "text": "SSL Certificate", "included": true },
+      { "text": "Contact Form Integration", "included": true },
+      { "text": "30-Day Post-Launch Support", "included": true }
+    ]
+  },
+  "enterprise": {
+    "title": "Custom Solutions",
+    "description": "For complex projects that need tailored architecture, dedicated teams, and ongoing support.",
+    "cta": "Contact Us"
+  }
+}

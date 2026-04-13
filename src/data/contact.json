@@ -1,0 +1,20 @@
+{
+  "headline": "Let's Build Together",
+  "subheadline": "Reach out to us from anywhere in the world. We're always ready to discuss your next big idea.",
+  "locations": [
+    {
+      "country": "India",
+      "city": "Mumbai",
+      "phone": "+91 98765 43210",
+      "email": "hello@novasphere.in",
+      "flag": "🇮🇳"
+    },
+    {
+      "country": "Dubai",
+      "city": "Business Bay",
+      "phone": "+971 4 123 4567",
+      "email": "hello@novasphere.ae",
+      "flag": "🇦🇪"
+    }
+  ]
+}
