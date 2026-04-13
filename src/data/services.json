@@ -1,0 +1,27 @@
+{
+  "headline": "What We Build",
+  "subheadline": "End-to-end digital solutions engineered for performance, beauty, and scale.",
+  "services": [
+    {
+      "id": "web-dev",
+      "title": "Website Development",
+      "description": "Modern, responsive websites built with the latest frameworks. From corporate portals to e-commerce platforms, we craft experiences that convert visitors into loyal customers.",
+      "icon": "Globe",
+      "features": ["Custom UI/UX Design", "Responsive & Accessible", "CMS Integration", "Performance Optimized", "SEO Ready"]
+    },
+    {
+      "id": "app-dev",
+      "title": "App Development",
+      "description": "Native and cross-platform mobile applications that deliver seamless experiences. We build apps that users love to open, use, and recommend.",
+      "icon": "Smartphone",
+      "features": ["iOS & Android", "Cross-Platform (React Native)", "API Integration", "Push Notifications", "App Store Deployment"]
+    },
+    {
+      "id": "static-web",
+      "title": "Static Website Package",
+      "description": "Perfect for startups and small businesses. Get a professional online presence with our all-inclusive static website package — everything you need to launch.",
+      "icon": "Zap",
+      "features": ["Lightning Fast", "Domain Included", "SEO Optimized", "Google Analytics", "Vercel Hosting"]
+    }
+  ]
+}
