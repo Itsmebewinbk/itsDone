@@ -1,6 +1,7 @@
 import HeroSection from '@/sections/HeroSection';
 import ServicesSection from '@/sections/ServicesSection';
 import PricingSection from '@/sections/PricingSection';
+import ReferralSection from '@/sections/ReferralSection';
 import ContactSection from '@/sections/ContactSection';
 
 const Index = () => {
@@ -9,6 +10,7 @@ const Index = () => {
       <HeroSection />
       <ServicesSection />
       <PricingSection />
+      <ReferralSection />
       <ContactSection />
     </>
   );

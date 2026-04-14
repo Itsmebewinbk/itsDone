@@ -3,6 +3,8 @@ import { Link, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Menu, X } from 'lucide-react';
 import siteData from '@/data/site.json';
+import ThemeToggle from '@/components/ThemeToggle';
+import DbotMascot from './DbotMascot';
 
 export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -16,12 +18,13 @@ export default function Navbar() {
       className="fixed top-0 left-0 right-0 z-50 glass-strong"
     >
       <div className="container mx-auto flex items-center justify-between h-16 md:h-20 px-4 md:px-8">
-        <Link to="/" className="flex items-center gap-2">
-          <div className="w-8 h-8 rounded-lg bg-primary/20 flex items-center justify-center">
-            <div className="w-4 h-4 rounded-full bg-primary animate-pulse-glow" />
-          </div>
+        <Link to="/" className="flex items-center gap-0 group">
+          <span className="font-heading text-xl font-medium text-muted-foreground transition-colors group-hover:text-foreground">
+            {siteData.brandParts.prefix}
+          </span>
+          <DbotMascot size={32} animate={true} className="-mr-2.5" />
           <span className="font-heading text-xl font-bold text-foreground">
-            {siteData.companyName}
+            {siteData.brandParts.suffix}
           </span>
         </Link>
 
@@ -46,15 +49,19 @@ export default function Navbar() {
               )}
             </Link>
           ))}
+          <ThemeToggle />
         </div>
 
         {/* Mobile toggle */}
-        <button
-          onClick={() => setMobileOpen(!mobileOpen)}
-          className="md:hidden text-foreground p-2"
-        >
-          {mobileOpen ? <X size={24} /> : <Menu size={24} />}
-        </button>
+        <div className="flex md:hidden items-center gap-2">
+          <ThemeToggle />
+          <button
+            onClick={() => setMobileOpen(!mobileOpen)}
+            className="text-foreground p-2"
+          >
+            {mobileOpen ? <X size={24} /> : <Menu size={24} />}
+          </button>
+        </div>
       </div>
 
       {/* Mobile menu */}

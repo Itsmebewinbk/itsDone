@@ -1,28 +1,30 @@
 {
-  "headline": "Simple, Transparent Pricing",
-  "subheadline": "Launch your professional website with everything included. No hidden fees.",
+  "headline": "Strategic Investment Plans",
+  "subheadline": "Professional web presence at an unbeatable value. Targeted for entrepreneurs in India & UAE.",
   "featured": {
-    "title": "Static Website Package",
-    "price": 7890,
+    "title": "Professional Static Package",
+      "price": 7890,
     "currency": "₹",
-    "period": "one-time",
-    "description": "Everything you need to establish a professional online presence.",
-    "features": [
-      { "text": "Domain Registration (1 Year)", "included": true },
-      { "text": "Professional SEO Setup", "included": true },
-      { "text": "Google Analytics Integration", "included": true },
-      { "text": "Vercel Cloud Hosting", "included": true },
-      { "text": "GitHub Deployment Pipeline", "included": true },
-      { "text": "Logo-Based Custom Theme", "included": true },
-      { "text": "Mobile Responsive Design", "included": true },
-      { "text": "SSL Certificate", "included": true },
-      { "text": "Contact Form Integration", "included": true },
-      { "text": "30-Day Post-Launch Support", "included": true }
+    "conversions": {
+      "usd": 95,
+      "aed": 350
+      },
+      "description": "High-performance enterprise-grade web presence.",
+      "features": [
+      { "text": "Custom Domain Registration (1 Year)", "included": true },
+      { "text": "Logo-Based Custom Theme Architecture", "included": true },
+      { "text": "100% Mobile Responsive Architecture", "included": true },
+      { "text": "Pro-Level SEO & Meta-Optimization", "included": true },
+      { "text": "Google Analytics 4 (GA4) Integration", "included": true },
+      { "text": "GitHub-to-Vercel CI/CD Workflow", "included": true },
+      { "text": "SSL/TLS Security Certificate", "included": true },
+      { "text": "High-Availability Cloud Hosting", "included": true },
+      { "text": "7-Day Delivery", "included": true }
     ]
   },
   "enterprise": {
-    "title": "Custom Solutions",
-    "description": "For complex projects that need tailored architecture, dedicated teams, and ongoing support.",
-    "cta": "Contact Us"
+    "title": "Custom Ecosystems",
+    "description": "For complex requirements including AI integration, multi-tenant architectures, and deep system migrations.",
+    "cta": "Submit Technical Brief"
   }
 }

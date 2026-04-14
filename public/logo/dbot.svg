@@ -1,0 +1,28 @@
+<svg viewBox="0 0 60 72" xmlns="http://www.w3.org/2000/svg" aria-label="D-Bot Mascot">
+  <!-- Body -->
+  <path d="M 8 10 L 8 58 L 22 58 C 52 58 52 10 22 10 Z"
+        fill="#ffe0e6" stroke="#f0a0b0" stroke-width="2.2"
+        stroke-linejoin="round" stroke-linecap="round"/>
+  <!-- Screen -->
+  <path d="M 12 16 L 22 16 C 45 16 45 52 22 52 L 12 52 Z"
+        fill="#ffd0d8" opacity="0.9"/>
+  <!-- Eyes -->
+  <g>
+    <circle cx="23" cy="31" r="7.5" fill="white"/>
+    <circle cx="23" cy="31" r="5"   fill="#e05070"/>
+    <circle cx="23" cy="31" r="3.2" fill="#3a1520"/>
+    <circle cx="21" cy="29" r="2"   fill="white" opacity="0.8"/>
+  </g>
+  <g>
+    <circle cx="36" cy="31" r="7.5" fill="white"/>
+    <circle cx="36" cy="31" r="5"   fill="#e05070"/>
+    <circle cx="36" cy="31" r="3.2" fill="#3a1520"/>
+    <circle cx="34" cy="29" r="2"   fill="white" opacity="0.8"/>
+  </g>
+  <!-- Smile -->
+  <path d="M 23 44 Q 29 50 35 44" fill="none" stroke="#e05070"
+        stroke-width="2" stroke-linecap="round" opacity="0.75"/>
+  <!-- Feet -->
+  <rect x="13" y="58" width="10" height="5.5" rx="2.8" fill="#f0b0c0"/>
+  <rect x="28" y="58" width="10" height="5.5" rx="2.8" fill="#f0b0c0"/>
+</svg>

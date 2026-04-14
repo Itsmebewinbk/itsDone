@@ -1,3 +1,3 @@
-# Welcome to your Lovable project
+# Aurex — Digital Agency
 
-TODO: Document your project here
+Premium digital agency offering website and app development. Nature-inspired, futuristic design.

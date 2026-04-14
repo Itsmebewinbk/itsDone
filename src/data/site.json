@@ -1,32 +1,97 @@
 {
-  "companyName": "NovaSphere",
-  "tagline": "Crafting Digital Experiences That Shape Tomorrow",
-  "description": "We merge cutting-edge technology with nature-inspired design to build websites and applications that feel alive, perform flawlessly, and scale endlessly.",
+  "companyName": "itsDone.",
+  "brandParts": {
+    "prefix": "its ",
+    "suffix": "one."
+  },
+  "splashConfig": {
+    "statuses": [
+      "Warming up...",
+      "Building something awesome...",
+      "it's almost done...",
+      "its Done! ✨"
+    ],
+    "timings": {
+      "dbot_appear": 500,
+      "prefix_appear": 1000,
+      "suffix_appear": 1500,
+      "build_start": 2200,
+      "almost_done": 3200,
+      "finished": 4200,
+      "fade_out": 5000,
+      "completion": 5800
+    }
+  },
+  "tagline": "Advanced IT Services & Solution Consulting",
+  "description": "We deliver high-fidelity IT Services and IT Solution Consulting, merging cutting-edge software architecture with nature-inspired design to build intelligent systems.",
   "foundedYear": 2019,
   "teamSize": "50+",
   "projectsDelivered": "200+",
   "clientSatisfaction": "98%",
   "navLinks": [
-    { "label": "Home", "path": "/" },
-    { "label": "Services", "path": "/services" },
-    { "label": "Pricing", "path": "/pricing" },
-    { "label": "About", "path": "/about" },
-    { "label": "Contact", "path": "/contact" }
+    {
+      "label": "Home",
+      "path": "/"
+    },
+    {
+      "label": "Services",
+      "path": "/services"
+    },
+    {
+      "label": "Pricing",
+      "path": "/pricing"
+    },
+    {
+      "label": "Referral",
+      "path": "/referral"
+    },
+    {
+      "label": "About",
+      "path": "/about"
+    },
+    {
+      "label": "Contact",
+      "path": "/contact"
+    }
   ],
   "about": {
     "mission": "To empower businesses with technology that feels organic, intuitive, and transformative.",
     "vision": "A world where every digital interaction is as natural as breathing.",
     "values": [
-      { "title": "Innovation First", "description": "We push boundaries with emerging technologies and creative solutions." },
-      { "title": "Sustainable Growth", "description": "We build scalable systems that grow with your business organically." },
-      { "title": "Human-Centered", "description": "Every pixel and line of code serves the people who use it." },
-      { "title": "Transparent Partnership", "description": "We believe in open communication and collaborative excellence." }
+      {
+        "title": "Innovation First",
+        "description": "We push boundaries with emerging technologies and creative solutions."
+      },
+      {
+        "title": "Sustainable Growth",
+        "description": "We build scalable systems that grow with your business organically."
+      },
+      {
+        "title": "Human-Centered",
+        "description": "Every pixel and line of code serves the people who use it."
+      },
+      {
+        "title": "Transparent Partnership",
+        "description": "We believe in open communication and collaborative excellence."
+      }
     ],
     "stats": [
-      { "value": "200+", "label": "Projects Delivered" },
-      { "value": "50+", "label": "Team Members" },
-      { "value": "98%", "label": "Client Satisfaction" },
-      { "value": "15+", "label": "Countries Served" }
+      {
+        "value": "200+",
+        "label": "Projects Delivered"
+      },
+      {
+        "value": "50+",
+        "label": "Team Members"
+      },
+      {
+        "value": "98%",
+        "label": "Client Satisfaction"
+      },
+      {
+        "value": "15+",
+        "label": "Countries Served"
+      }
     ]
   }
 }

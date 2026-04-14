@@ -3,15 +3,18 @@ import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { lazy, Suspense } from 'react';
 import siteData from '@/data/site.json';
+import { useTheme } from '@/hooks/ThemeContext';
 
 const HeroScene = lazy(() => import('@/components/HeroScene'));
 
 export default function HeroSection() {
+  const { theme } = useTheme();
+
   return (
     <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
       {/* 3D Background */}
       <Suspense fallback={null}>
-        <HeroScene />
+        <HeroScene isBright={theme === 'bright'} />
       </Suspense>
 
       {/* Gradient overlays */}
@@ -27,7 +30,7 @@ export default function HeroSection() {
           className="mb-6"
         >
           <span className="inline-block px-4 py-1.5 rounded-full text-xs font-medium tracking-wider uppercase glass border border-primary/20 text-primary">
-            Digital Agency
+            Advanced IT Services & Solution Consulting
           </span>
         </motion.div>
 
@@ -66,3 +69,4 @@ export default function HeroSection() {
     </section>
   );
 }
+

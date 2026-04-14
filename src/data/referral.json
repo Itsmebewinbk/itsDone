@@ -1,0 +1,43 @@
+{
+  "badgeText": "Partnership Program",
+  "headline": "Scale With Us",
+  "subheadline": "Join our elite referral network and earn high-yield commissions by connecting us with visionary enterprises.",
+  "commissionRate": 20,
+  "commissionLabel": "Direct Commission",
+  "howItWorks": {
+    "title": "Streamlined Partnership Workflow",
+    "steps": [
+      {
+        "step": "01",
+        "icon": "Handshake",
+        "title": "Connect",
+        "description": "Introduce us to a business looking for high-end static web or AI automation solutions."
+      },
+      {
+        "step": "02",
+        "icon": "Rocket",
+        "title": "Onboard",
+        "description": "Our senior engineering team handles the technical brief, proposal, and conversion."
+      },
+      {
+        "step": "03",
+        "icon": "BadgeDollarSign",
+        "title": "Earn",
+        "description": "Receive your 20% commission immediately upon successful project milestone payment."
+      }
+    ]
+  },
+  "benefits": [
+    "High-ticket project conversions",
+    "Transparent milestone tracking",
+    "Priority technical support for your clients",
+    "Quarterly bonus tiers for top partners",
+    "No cap on referral earnings",
+    "White-glove client onboarding"
+  ],
+  "cta": {
+    "text": "Become a Partner",
+    "link": "/contact"
+  },
+  "terms": "* Commissions are calculated on the total project value excluding third-party infrastructure costs. Payments are processed within 7 business days of milestone completion."
+}

@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>its Done. — Brand Logo</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --bg: hsl(160 20% 4%);
+      --bg-radial: radial-gradient(ellipse at 50% 40%, hsl(160 20% 8%) 0%, hsl(160 20% 4%) 70%);
+      --fg: hsl(160 10% 92%);
+      --muted: hsl(160 10% 55%);
+      --card: hsla(160, 18%, 8%, 0.65);
+      --border: hsla(160, 15%, 25%, 0.3);
+
+      /* D-Bot colors — matched to project primary (Emerald) */
+      --dbot-body: hsla(160, 60%, 45%, 0.08); /* Transparent glass body */
+      --dbot-body-stroke: hsl(160 60% 45%);
+      --dbot-face: hsl(160 20% 6%);
+      --dbot-iris: hsl(160 60% 45%);
+      --dbot-iris-glow: hsla(160, 60%, 45%, 0.4);
+      --dbot-pupil: hsl(160 20% 4%);
+      --dbot-smile: hsl(160 60% 45%);
+      --dbot-feet: hsl(160 60% 45%);
+    }
+
+    .bright {
+      --bg: hsl(30 50% 97%);
+      --bg-radial: radial-gradient(ellipse at 50% 40%, hsl(30 40% 94%) 0%, hsl(30 50% 97%) 70%);
+      --fg: hsl(25 30% 15%);
+      --muted: hsl(25 15% 45%);
+      --card: hsla(30, 40%, 94%, 0.65);
+      --border: hsla(30, 25%, 85%, 0.4);
+
+      /* D-Bot colors — matched to project primary (Pink) */
+      --dbot-body: hsla(350, 70%, 60%, 0.08);
+      --dbot-body-stroke: hsl(350 70% 60%);
+      --dbot-face: hsl(350 70% 96%);
+      --dbot-iris: hsl(350 70% 60%);
+      --dbot-iris-glow: hsla(350, 70%, 60%, 0.35);
+      --dbot-pupil: hsl(350 30% 20%);
+      --dbot-smile: hsl(350 70% 60%);
+      --dbot-feet: hsl(350 70% 60%);
+    }
+
+    body {
+      background: var(--bg);
+      background-image: var(--bg-radial);
+      color: var(--fg);
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      overflow: hidden;
+      width: 100vw; height: 100vh;
+      transition: background 0.7s ease, color 0.7s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    canvas#particles { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+
+    /* ── SPLASH ── */
+    .splash {
+      position: fixed; inset: 0; z-index: 100;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      background: var(--bg); background-image: var(--bg-radial);
+      transition: opacity 0.9s cubic-bezier(0.4,0,0.2,1), background 0.7s ease;
+    }
+    .splash.hide { opacity: 0; pointer-events: none; }
+
+    .splash-logo { display: flex; align-items: center; user-select: none; }
+
+    .splash-its {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 56px; font-weight: 500; color: var(--muted);
+      opacity: 0; transform: translateX(-20px);
+      transition: opacity 0.6s ease, transform 0.6s ease, color 0.7s ease;
+      margin-right: -4px;
+    }
+    .splash-its.in { opacity: 1; transform: translateX(0); }
+
+    .splash-dbot {
+      opacity: 0; transform: scale(0.5) rotate(-15deg);
+      transition: opacity 0.5s ease, transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+      margin-right: -16px; 
+    }
+    .splash-dbot.in { opacity: 1; transform: scale(1) rotate(0); }
+
+    .splash-one {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 56px; font-weight: 700; color: var(--fg);
+      opacity: 0; transform: translateX(20px);
+      transition: opacity 0.6s ease, transform 0.6s ease, color 0.7s ease;
+    }
+    .splash-one.in { opacity: 1; transform: translateX(0); }
+
+    .progress-wrap {
+      width: 260px; height: 3px; background: var(--border);
+      border-radius: 3px; overflow: hidden; margin-top: 48px;
+      opacity: 0; transition: opacity 0.4s ease, background 0.7s ease;
+    }
+    .progress-wrap.in { opacity: 1; }
+    .progress-fill {
+      height: 100%; width: 0; border-radius: 3px;
+      background: var(--dbot-iris);
+      box-shadow: 0 0 12px var(--dbot-iris-glow);
+      transition: width 0.35s ease, background 0.7s ease;
+    }
+    .splash-status {
+      font-size: 12px; letter-spacing: 0.08em; color: var(--muted);
+      margin-top: 14px; opacity: 0;
+      transition: opacity 0.3s ease, color 0.7s ease;
+      height: 16px;
+    }
+    .splash-status.in { opacity: 0.7; }
+
+    /* ── SHOWCASE ── */
+    .showcase {
+      position: relative; z-index: 10;
+      width: 100%; height: 100%;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      opacity: 0; transition: opacity 0.8s ease 0.2s;
+    }
+    .showcase.show { opacity: 1; }
+
+    .hero-logo { display: flex; align-items: center; margin-bottom: 8px; }
+    .hero-its {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 72px; font-weight: 500; color: var(--muted);
+      margin-right: -2px;
+      transition: color 0.7s ease;
+    }
+    .hero-dbot {
+      margin-right: -24px;
+    }
+    .hero-one {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 72px; font-weight: 700; color: var(--fg);
+      transition: color 0.7s ease;
+    }
+    .hero-tagline {
+      font-size: 13px; letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--muted); margin-top: 4px; margin-bottom: 56px;
+      transition: color 0.7s ease;
+    }
+
+    .variants-label {
+      font-size: 10px; letter-spacing: 0.3em; text-transform: uppercase;
+      color: var(--muted); opacity: 0.5; margin-bottom: 20px;
+    }
+    .variants-row { display: flex; gap: 36px; align-items: stretch; }
+    .vcard {
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 14px; padding: 28px 36px; border-radius: 16px;
+      background: var(--card); border: 1px solid var(--border);
+      backdrop-filter: blur(12px);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.7s ease, border-color 0.7s ease;
+    }
+    .vcard:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(0,0,0,0.15); }
+    .vcard-logo { display: flex; align-items: center; }
+    .vcard-dbot { margin-right: -10px; }
+    .vcard-name { font-family: 'Space Grotesk', sans-serif; font-weight: 700; color: var(--fg); transition: color 0.7s ease; }
+    .vcard-its  { font-family: 'Space Grotesk', sans-serif; font-weight: 500; color: var(--muted); transition: color 0.7s ease; margin-right: -1px; }
+    .vcard-tag  { font-size: 9px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); opacity: 0.6; }
+
+    /* ── D-BOT ── */
+    .dbot-svg { transition: filter 0.3s ease; overflow: visible; }
+    .dbot-svg:hover { filter: drop-shadow(0 4px 20px var(--dbot-iris-glow)); }
+    .dbot-float { animation: dbotFloat 3.5s ease-in-out infinite; }
+
+    @keyframes dbotFloat {
+      0%, 100% { transform: translateY(0); }
+      50%       { transform: translateY(-5px); }
+    }
+    @keyframes blink {
+      0%, 38%, 42%, 100% { transform: scaleY(1); }
+      40%                 { transform: scaleY(0.08); }
+    }
+    .eye-l { transform-origin: 23px 31px; animation: blink 5s ease-in-out infinite; }
+    .eye-r { transform-origin: 36px 31px; animation: blink 5s ease-in-out infinite 0.08s; }
+
+    /* ── CONTROLS ── */
+    .theme-btn, .replay-btn {
+      position: fixed; width: 42px; height: 42px; border-radius: 50%;
+      border: 1px solid var(--border); background: var(--card);
+      backdrop-filter: blur(12px); cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--fg); transition: all 0.3s ease; z-index: 200;
+    }
+    .theme-btn { top: 20px; right: 20px; }
+    .theme-btn:hover { transform: scale(1.12); box-shadow: 0 0 20px var(--dbot-iris-glow); border-color: var(--dbot-iris); }
+    .theme-btn svg { width: 17px; height: 17px; }
+
+    .replay-btn { bottom: 20px; right: 20px; color: var(--muted); opacity: 0; animation: fadeIn 0.5s 6s ease forwards; }
+    .replay-btn:hover { color: var(--dbot-iris); border-color: var(--dbot-iris); transform: scale(1.12) rotate(-20deg); }
+    .replay-btn svg { width: 16px; height: 16px; }
+
+    @keyframes fadeIn { to { opacity: 0.7; } }
+  </style>
+</head>
+<body>
+
+<canvas id="particles"></canvas>
+
+<!-- ═══════ SPLASH ═══════ -->
+<div class="splash" id="splash">
+  <div class="splash-logo">
+    <span class="splash-its" id="sIts">its </span>
+
+    <!-- D-BOT splash -->
+    <svg class="dbot-svg splash-dbot dbot-float" id="sDbot"
+         viewBox="0 0 60 72" width="60" height="72"
+         xmlns="http://www.w3.org/2000/svg" aria-label="D-Bot">
+      <path d="M 8 10 L 8 58 L 22 58 C 52 58 52 10 22 10 Z"
+            fill="var(--dbot-body)" stroke="var(--dbot-body-stroke)" stroke-width="2.2"
+            stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M 12 16 L 22 16 C 45 16 45 52 22 52 L 12 52 Z"
+            fill="var(--dbot-face)" opacity="0.9"/>
+      <g class="eye-l">
+        <circle cx="23" cy="31" r="7.5" fill="white"/>
+        <circle cx="23" cy="31" r="5"   fill="var(--dbot-iris)" class="iris"/>
+        <circle cx="23" cy="31" r="3.2" fill="var(--dbot-pupil)" class="pupil" data-hx="23" data-hy="31"/>
+        <circle cx="21" cy="29" r="2"   fill="white" opacity="0.8" class="highlight"/>
+      </g>
+      <g class="eye-r">
+        <circle cx="36" cy="31" r="7.5" fill="white"/>
+        <circle cx="36" cy="31" r="5"   fill="var(--dbot-iris)" class="iris"/>
+        <circle cx="36" cy="31" r="3.2" fill="var(--dbot-pupil)" class="pupil" data-hx="36" data-hy="31"/>
+        <circle cx="34" cy="29" r="2"   fill="white" opacity="0.8" class="highlight"/>
+      </g>
+      <path d="M 23 44 Q 29 50 35 44" fill="none" stroke="var(--dbot-smile)"
+            stroke-width="2" stroke-linecap="round" opacity="0.75"/>
+      <rect x="13" y="58" width="10" height="5.5" rx="2.8" fill="var(--dbot-feet)"/>
+      <rect x="28" y="58" width="10" height="5.5" rx="2.8" fill="var(--dbot-feet)"/>
+    </svg>
+
+    <span class="splash-one" id="sOne">one.</span>
+  </div>
+  <div class="progress-wrap" id="progWrap">
+    <div class="progress-fill" id="progFill"></div>
+  </div>
+  <div class="splash-status" id="splashStat"></div>
+</div>
+
+<!-- ═══════ SHOWCASE ═══════ -->
+<div class="showcase" id="showcase">
+
+  <!-- Hero logo -->
+  <div class="hero-logo">
+    <span class="hero-its">its </span>
+
+    <!-- D-BOT hero -->
+    <svg class="dbot-svg dbot-float hero-dbot" viewBox="0 0 60 72" width="95" height="114"
+         xmlns="http://www.w3.org/2000/svg" aria-label="D-Bot">
+      <path d="M 8 10 L 8 58 L 22 58 C 52 58 52 10 22 10 Z"
+            fill="var(--dbot-body)" stroke="var(--dbot-body-stroke)" stroke-width="2.2"
+            stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M 12 16 L 22 16 C 45 16 45 52 22 52 L 12 52 Z"
+            fill="var(--dbot-face)" opacity="0.9"/>
+      <g class="eye-l">
+        <circle cx="23" cy="31" r="7.5" fill="white"/>
+        <circle cx="23" cy="31" r="5"   fill="var(--dbot-iris)" class="iris"/>
+        <circle cx="23" cy="31" r="3.2" fill="var(--dbot-pupil)" class="pupil" data-hx="23" data-hy="31"/>
+        <circle cx="21" cy="29" r="2"   fill="white" opacity="0.8" class="highlight"/>
+      </g>
+      <g class="eye-r">
+        <circle cx="36" cy="31" r="7.5" fill="white"/>
+        <circle cx="36" cy="31" r="5"   fill="var(--dbot-iris)" class="iris"/>
+        <circle cx="36" cy="31" r="3.2" fill="var(--dbot-pupil)" class="pupil" data-hx="36" data-hy="31"/>
+        <circle cx="34" cy="29" r="2"   fill="white" opacity="0.8" class="highlight"/>
+      </g>
+      <path d="M 23 44 Q 29 50 35 44" fill="none" stroke="var(--dbot-smile)"
+            stroke-width="2" stroke-linecap="round" opacity="0.75"/>
+      <rect x="13" y="58" width="10" height="5.5" rx="2.8" fill="var(--dbot-feet)"/>
+      <rect x="28" y="58" width="10" height="5.5" rx="2.8" fill="var(--dbot-feet)"/>
+    </svg>
+
+    <span class="hero-one">one.</span>
+  </div>
+  <div class="hero-tagline">Lightning-fast digital solutions</div>
+
+  <div class="variants-label">Variants</div>
+  <div class="variants-row">
+
+    <!-- Compact -->
+    <div class="vcard">
+      <div class="vcard-logo">
+        <span class="vcard-its" style="font-size:24px;">its </span>
+        <svg class="dbot-svg dbot-float vcard-dbot" viewBox="0 0 60 72" width="38" height="46"
+             style="animation-delay:.4s" xmlns="http://www.w3.org/2000/svg">
+          <path d="M 8 10 L 8 58 L 22 58 C 52 58 52 10 22 10 Z"
+                fill="var(--dbot-body)" stroke="var(--dbot-body-stroke)" stroke-width="2.2"
+                stroke-linejoin="round" stroke-linecap="round"/>
+          <path d="M 12 16 L 22 16 C 45 16 45 52 22 52 L 12 52 Z" fill="var(--dbot-face)" opacity="0.9"/>
+          <g class="eye-l">
+            <circle cx="23" cy="31" r="7.5" fill="white"/>
+            <circle cx="23" cy="31" r="5"   fill="var(--dbot-iris)" class="iris"/>
+            <circle cx="23" cy="31" r="3.2" fill="var(--dbot-pupil)" class="pupil" data-hx="23" data-hy="31"/>
+            <circle cx="21" cy="29" r="2"   fill="white" opacity="0.8" class="highlight"/>
+          </g>
+          <g class="eye-r">
+            <circle cx="36" cy="31" r="7.5" fill="white"/>
+            <circle cx="36" cy="31" r="5"   fill="var(--dbot-iris)" class="iris"/>
+            <circle cx="36" cy="31" r="3.2" fill="var(--dbot-pupil)" class="pupil" data-hx="36" data-hy="31"/>
+            <circle cx="34" cy="29" r="2"   fill="white" opacity="0.8" class="highlight"/>
+          </g>
+          <path d="M 23 44 Q 29 50 35 44" fill="none" stroke="var(--dbot-smile)"
+                stroke-width="2" stroke-linecap="round" opacity="0.75"/>
+          <rect x="13" y="58" width="10" height="5.5" rx="2.8" fill="var(--dbot-feet)"/>
+          <rect x="28" y="58" width="10" height="5.5" rx="2.8" fill="var(--dbot-feet)"/>
+        </svg>
+        <span class="vcard-name" style="font-size:24px;">one.</span>
+      </div>
+      <div class="vcard-tag">Compact</div>
+    </div>
+
+    <!-- Icon Only -->
+    <div class="vcard">
+      <svg class="dbot-svg dbot-float" viewBox="0 0 60 72" width="56" height="67"
+           style="animation-delay:.9s" xmlns="http://www.w3.org/2000/svg">
+        <path d="M 8 10 L 8 58 L 22 58 C 52 58 52 10 22 10 Z"
+              fill="var(--dbot-body)" stroke="var(--dbot-body-stroke)" stroke-width="2.2"
+              stroke-linejoin="round" stroke-linecap="round"/>
+        <path d="M 12 16 L 22 16 C 45 16 45 52 22 52 L 12 52 Z" fill="var(--dbot-face)" opacity="0.9"/>
+        <g class="eye-l">
+          <circle cx="23" cy="31" r="7.5" fill="white"/>
+          <circle cx="23" cy="31" r="5"   fill="var(--dbot-iris)" class="iris"/>
+          <circle cx="23" cy="31" r="3.2" fill="var(--dbot-pupil)" class="pupil" data-hx="23" data-hy="31"/>
+          <circle cx="21" cy="29" r="2"   fill="white" opacity="0.8" class="highlight"/>
+        </g>
+        <g class="eye-r">
+          <circle cx="36" cy="31" r="7.5" fill="white"/>
+          <circle cx="36" cy="31" r="5"   fill="var(--dbot-iris)" class="iris"/>
+          <circle cx="36" cy="31" r="3.2" fill="var(--dbot-pupil)" class="pupil" data-hx="36" data-hy="31"/>
+          <circle cx="34" cy="29" r="2"   fill="white" opacity="0.8" class="highlight"/>
+        </g>
+        <path d="M 23 44 Q 29 50 35 44" fill="none" stroke="var(--dbot-smile)"
+              stroke-width="2" stroke-linecap="round" opacity="0.75"/>
+        <rect x="13" y="58" width="10" height="5.5" rx="2.8" fill="var(--dbot-feet)"/>
+        <rect x="28" y="58" width="10" height="5.5" rx="2.8" fill="var(--dbot-feet)"/>
+      </svg>
+      <div class="vcard-tag">Icon Only</div>
+    </div>
+
+    <!-- Navbar -->
+    <div class="vcard">
+      <div class="vcard-logo">
+        <span class="vcard-its" style="font-size:18px;">its </span>
+        <svg class="dbot-svg dbot-float vcard-dbot" viewBox="0 0 60 72" width="28" height="34"
+             style="animation-delay:1.3s" xmlns="http://www.w3.org/2000/svg">
+          <path d="M 8 10 L 8 58 L 22 58 C 52 58 52 10 22 10 Z"
+                fill="var(--dbot-body)" stroke="var(--dbot-body-stroke)" stroke-width="2.2"
+                stroke-linejoin="round" stroke-linecap="round"/>
+          <path d="M 12 16 L 22 16 C 45 16 45 52 22 52 L 12 52 Z" fill="var(--dbot-face)" opacity="0.9"/>
+          <g class="eye-l">
+            <circle cx="23" cy="31" r="7.5" fill="white"/>
+            <circle cx="23" cy="31" r="5"   fill="var(--dbot-iris)" class="iris"/>
+            <circle cx="23" cy="31" r="3.2" fill="var(--dbot-pupil)" class="pupil" data-hx="23" data-hy="31"/>
+            <circle cx="21" cy="29" r="2"   fill="white" opacity="0.8" class="highlight"/>
+          </g>
+          <g class="eye-r">
+            <circle cx="36" cy="31" r="7.5" fill="white"/>
+            <circle cx="36" cy="31" r="5"   fill="var(--dbot-iris)" class="iris"/>
+            <circle cx="36" cy="31" r="3.2" fill="var(--dbot-pupil)" class="pupil" data-hx="36" data-hy="31"/>
+            <circle cx="34" cy="29" r="2"   fill="white" opacity="0.8" class="highlight"/>
+          </g>
+          <path d="M 23 44 Q 29 50 35 44" fill="none" stroke="var(--dbot-smile)"
+                stroke-width="2" stroke-linecap="round" opacity="0.75"/>
+          <rect x="13" y="58" width="10" height="5.5" rx="2.8" fill="var(--dbot-feet)"/>
+          <rect x="28" y="58" width="10" height="5.5" rx="2.8" fill="var(--dbot-feet)"/>
+        </svg>
+        <span class="vcard-name" style="font-size:18px;">one.</span>
+      </div>
+      <div class="vcard-tag">Navbar</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- Theme toggle -->
+<button class="theme-btn" id="themeBtn" aria-label="Toggle theme">
+  <svg id="iconSun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+    <circle cx="12" cy="12" r="5"/>
+    <line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/>
+    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+    <line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/>
+    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+  </svg>
+  <svg id="iconMoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="display:none">
+    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+  </svg>
+</button>
+
+<!-- Replay -->
+<button class="replay-btn" id="replayBtn" aria-label="Replay">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/>
+  </svg>
+</button>
+
+<script>
+/* ── 1. PARTICLES ── */
+;(function(){
+  const C = document.getElementById('particles'), c = C.getContext('2d');
+  let P = [], raf, dark = true;
+  const resize = () => { C.width = innerWidth; C.height = innerHeight; };
+
+  class Dot {
+    constructor(){ this.reset(); }
+    reset(){
+      this.x  = Math.random() * C.width;
+      this.y  = Math.random() * C.height;
+      this.s  = Math.random() * 2 + 0.6;
+      this.vx = (Math.random() - 0.5) * 0.25;
+      this.vy = (Math.random() - 0.5) * 0.25;
+      this.o  = Math.random() * 0.35 + 0.08;
+      this.od = (Math.random() - 0.5) * 0.003;
+      this.ci = Math.floor(Math.random() * 3);
+      this.life = Math.random() * 700 + 300;
+    }
+    color(){
+      const d = dark
+        ? ['rgba(40,170,120,','rgba(78,255,180,','rgba(120,200,160,']
+        : ['rgba(224,80,112,','rgba(232,148,160,','rgba(240,100,200,'];
+      return d[this.ci] + this.o + ')';
+    }
+    update(){
+      this.x += this.vx; this.y += this.vy;
+      this.o += this.od; this.life--;
+      if(this.o < 0.04 || this.o > 0.45) this.od *= -1;
+      if(this.x < 0 || this.x > C.width || this.y < 0 || this.y > C.height || this.life <= 0) this.reset();
+    }
+    draw(){
+      c.beginPath(); c.arc(this.x, this.y, this.s, 0, Math.PI*2);
+      c.fillStyle = this.color(); c.fill();
+    }
+  }
+
+  function drawLines(){
+    for(let i = 0; i < P.length; i++) for(let j = i+1; j < P.length; j++){
+      const dx = P[i].x-P[j].x, dy = P[i].y-P[j].y, d = Math.hypot(dx,dy);
+      if(d < 110){
+        c.beginPath(); c.moveTo(P[i].x,P[i].y); c.lineTo(P[j].x,P[j].y);
+        const a = (1-d/110)*0.055;
+        c.strokeStyle = dark ? `rgba(60,200,150,${a})` : `rgba(224,100,130,${a})`;
+        c.lineWidth = 0.4; c.stroke();
+      }
+    }
+  }
+
+  function loop(){ c.clearRect(0,0,C.width,C.height); P.forEach(p=>{p.update();p.draw();}); drawLines(); raf=requestAnimationFrame(loop); }
+
+  function init(){
+    resize(); P = [];
+    const n = Math.min(Math.floor(C.width*C.height/12000), 100);
+    for(let i=0;i<n;i++) P.push(new Dot());
+    if(raf) cancelAnimationFrame(raf); loop();
+  }
+
+  addEventListener('resize', resize);
+  window._p = { init, setDark: v => { dark = v; } };
+  init();
+})();
+
+/* ── 2. EYE CURSOR TRACKING ── */
+;(function(){
+  let mx = innerWidth/2, my = innerHeight/2;
+  document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+
+  function track(){
+    document.querySelectorAll('.pupil').forEach(p => {
+      const svg  = p.closest('svg');
+      if(!svg) return;
+      const rect = svg.getBoundingClientRect();
+      const vb   = svg.viewBox.baseVal;
+      if(!vb || !vb.width) return;
+
+      const lx = (mx - rect.left) / rect.width  * vb.width;
+      const ly = (my - rect.top)  / rect.height * vb.height;
+      const hx = parseFloat(p.dataset.hx);
+      const hy = parseFloat(p.dataset.hy);
+      const ang = Math.atan2(ly - hy, lx - hx);
+      const mov = Math.min(2.8, Math.hypot(lx-hx, ly-hy) / 20);
+
+      p.setAttribute('cx', hx + Math.cos(ang) * mov);
+      p.setAttribute('cy', hy + Math.sin(ang) * mov);
+    });
+
+    /* iris follows at half the pupil speed */
+    document.querySelectorAll('.iris').forEach((iris, i) => {
+      const pupil = document.querySelectorAll('.pupil')[i];
+      if(!pupil) return;
+      const px = parseFloat(pupil.getAttribute('cx'));
+      const py = parseFloat(pupil.getAttribute('cy'));
+      const hx = parseFloat(pupil.dataset.hx);
+      const hy = parseFloat(pupil.dataset.hy);
+      iris.setAttribute('cx', hx + (px-hx) * 0.5);
+      iris.setAttribute('cy', hy + (py-hy) * 0.5);
+    });
+
+    /* highlight follows at quarter speed */
+    document.querySelectorAll('.highlight').forEach((hl, i) => {
+      const pupil = document.querySelectorAll('.pupil')[i];
+      if(!pupil) return;
+      const px = parseFloat(pupil.getAttribute('cx'));
+      const py = parseFloat(pupil.getAttribute('cy'));
+      const hx = parseFloat(pupil.dataset.hx);
+      const hy = parseFloat(pupil.dataset.hy);
+      hl.setAttribute('cx', (hx-2) + (px-hx) * 0.3);
+      hl.setAttribute('cy', (hy-2) + (py-hy) * 0.3);
+    });
+
+    requestAnimationFrame(track);
+  }
+  track();
+})();
+
+/* ── 3. SPLASH SEQUENCE ── */
+;(function(){
+  const splash   = document.getElementById('splash');
+  const sIts     = document.getElementById('sIts');
+  const sDbot    = document.getElementById('sDbot');
+  const sOne     = document.getElementById('sOne');
+  const progW    = document.getElementById('progWrap');
+  const progF    = document.getElementById('progFill');
+  const stat     = document.getElementById('splashStat');
+  const showcase = document.getElementById('showcase');
+
+  const steps = [
+    { t:400,  fn(){ sDbot.classList.add('in'); } },
+    { t:900,  fn(){ sIts.classList.add('in'); } },
+    { t:1300, fn(){ sOne.classList.add('in'); } },
+    { t:1900, fn(){ progW.classList.add('in'); stat.classList.add('in'); stat.textContent='Warming up...'; progF.style.width='10%'; } },
+    { t:2500, fn(){ stat.textContent='Building something awesome...'; progF.style.width='30%'; } },
+    { t:3100, fn(){ stat.textContent="it's almost done..."; progF.style.width='58%'; } },
+    { t:3800, fn(){ stat.textContent='Almost there...'; progF.style.width='82%'; } },
+    { t:4400, fn(){ stat.textContent='its Done.'; progF.style.width='100%'; } },
+    { t:5200, fn(){ splash.classList.add('hide'); } },
+    { t:6100, fn(){ splash.style.display='none'; showcase.classList.add('show'); } },
+  ];
+
+  let tids = [];
+  function play(){
+    splash.style.display = ''; splash.classList.remove('hide');
+    showcase.classList.remove('show');
+    [sIts,sDbot,sOne,progW,stat].forEach(el => el.classList.remove('in'));
+    progF.style.width = '0'; stat.textContent = '';
+    tids.forEach(clearTimeout); tids = [];
+    steps.forEach(s => tids.push(setTimeout(s.fn, s.t)));
+  }
+  window._splash = { play };
+  play();
+})();
+
+/* ── 4. THEME TOGGLE ── */
+;(function(){
+  let dark = true;
+  const btn  = document.getElementById('themeBtn');
+  const sun  = document.getElementById('iconSun');
+  const moon = document.getElementById('iconMoon');
+  btn.addEventListener('click', () => {
+    dark = !dark;
+    document.body.classList.toggle('bright', !dark);
+    sun.style.display  = dark ? 'block' : 'none';
+    moon.style.display = dark ? 'none'  : 'block';
+    window._p.setDark(dark);
+  });
+})();
+
+/* ── 5. REPLAY ── */
+document.getElementById('replayBtn').addEventListener('click', () => window._splash.play());
+</script>
+</body>
+</html>

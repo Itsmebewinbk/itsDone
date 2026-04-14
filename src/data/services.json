@@ -1,27 +1,58 @@
 {
-  "headline": "What We Build",
-  "subheadline": "End-to-end digital solutions engineered for performance, beauty, and scale.",
+  "headline": "Elite Digital Solutions",
+  "subheadline": "Architecting high-performance, secure, and scalable systems for modern enterprises.",
   "services": [
     {
-      "id": "web-dev",
-      "title": "Website Development",
-      "description": "Modern, responsive websites built with the latest frameworks. From corporate portals to e-commerce platforms, we craft experiences that convert visitors into loyal customers.",
-      "icon": "Globe",
-      "features": ["Custom UI/UX Design", "Responsive & Accessible", "CMS Integration", "Performance Optimized", "SEO Ready"]
+      "id": "ai-dev",
+      "title": "Generative AI Development",
+      "description": "Architecting advanced AI solutions that go beyond simple chatbots to drive real business intelligence.",
+      "icon": "BrainCircuit",
+      "features": [
+        "Custom LLM Orchestration",
+        "RAG (Retrieval-Augmented Generation)",
+        "Autonomous AI Agents",
+        "Predictive Analytics Models",
+        "AI Strategy & Consulting"
+      ]
+    },
+    {
+      "id": "web-eng",
+      "title": "Modern Web Engineering",
+      "description": "High-performance, scalable web architectures built with the most advanced modern frameworks.",
+      "icon": "Code2",
+      "features": [
+        
+        "Serverless Architectures",
+        "Dynamic Dashboard Systems",
+        "SEO & Core Web Vitals Optimization",
+        "Progressive Web Apps (PWA)"
+      ]
     },
     {
       "id": "app-dev",
-      "title": "App Development",
-      "description": "Native and cross-platform mobile applications that deliver seamless experiences. We build apps that users love to open, use, and recommend.",
+      "title": "Modern App Development",
+      "description": "Building seamless, high-performance mobile experiences for iOS and Android.",
       "icon": "Smartphone",
-      "features": ["iOS & Android", "Cross-Platform (React Native)", "API Integration", "Push Notifications", "App Store Deployment"]
+      "features": [
+        "Flutter & React Native",
+        "Native Module Integration",
+        "Offline-First Architecture",
+        "App Store & Play Store Deployment",
+        "Unified UX/UI Design"
+      ]
     },
     {
-      "id": "static-web",
-      "title": "Static Website Package",
-      "description": "Perfect for startups and small businesses. Get a professional online presence with our all-inclusive static website package — everything you need to launch.",
+      "id": "automation",
+      "title": "Intelligent Automation",
+      "description": "Streamlining complex business workflows through agentic automation and intelligent software.",
       "icon": "Zap",
-      "features": ["Lightning Fast", "Domain Included", "SEO Optimized", "Google Analytics", "Vercel Hosting"]
+      "features": [
+        "Business Logic Automation",
+        "Agentic Workflow Design",
+        "API & Systems Integration",
+        "Legacy System Hardening",
+        "Automated Security Audits"
+      ]
     }
   ]
 }
