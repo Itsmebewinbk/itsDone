@@ -1,5 +1,4 @@
-User-agent: Googlebot
-Allow: /
+Sitemap: https://itsdone.in/sitemap.xml
 
 User-agent: Bingbot
 Allow: /
