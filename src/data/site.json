@@ -24,10 +24,10 @@
   },
   "tagline": "Advanced IT Services & Solution Consulting",
   "description": "We deliver high-fidelity IT Services and IT Solution Consulting, merging cutting-edge software architecture with nature-inspired design to build intelligent systems.",
-  "foundedYear": 2019,
-  "teamSize": "50+",
-  "projectsDelivered": "200+",
-  "clientSatisfaction": "98%",
+  "foundedYear": 2024,
+  "teamSize": "Emerging",
+  "projectsDelivered": "Focused",
+  "clientSatisfaction": "100%",
   "navLinks": [
     {
       "label": "Home",
@@ -77,20 +77,20 @@
     ],
     "stats": [
       {
-        "value": "200+",
-        "label": "Projects Delivered"
+        "value": "100%",
+        "label": "Quality Commitment"
       },
       {
-        "value": "50+",
-        "label": "Team Members"
+        "value": "24/7",
+        "label": "Technical Support"
       },
       {
-        "value": "98%",
-        "label": "Client Satisfaction"
+        "value": "<12h",
+        "label": "Response Time"
       },
       {
-        "value": "15+",
-        "label": "Countries Served"
+        "value": "AI",
+        "label": "First Architecture"
       }
     ]
   }
